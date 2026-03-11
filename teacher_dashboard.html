@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Панель преподавателя - Военные сборы</title>
+    <style>
+        body {
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .header {
+            background: linear-gradient(to right, #0D3EB2, #051B4C);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .content {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stats-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .stats-card h3 {
+            margin-top: 0;
+            color: #051B4C;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .stat-yes {
+            background: rgba(76, 175, 80, 0.1);
+            border-left: 4px solid #4caf50;
+        }
+
+        .stat-no {
+            background: rgba(220, 53, 69, 0.1);
+            border-left: 4px solid #dc3545;
+        }
+
+        .stat-unknown {
+            background: rgba(255, 152, 0, 0.1);
+            border-left: 4px solid #ff9800;
+        }
+
+        .stat-total {
+            background: rgba(13, 62, 178, 0.1);
+            border-left: 4px solid #0D3EB2;
+        }
+
+        .class-stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 8px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 3px solid #0D3EB2;
+        }
+
+        .class-name {
+            font-weight: bold;
+            color: #051B4C;
+        }
+
+        .class-numbers {
+            display: flex;
+            gap: 10px;
+        }
+
+        .class-count {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .progress-bar {
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #4caf50, #2e7d32);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .class-filter {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .class-btn {
+            padding: 8px 15px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .class-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .class-btn.active {
+            background: #0D3EB2;
+            color: white;
+        }
+
+        .class-btn.all {
+            background: #051B4C;
+            color: white;
+        }
+
+        .search-box {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 250px;
+        }
+
+        .table-container {
+            position: relative;
+            overflow: auto;
+            margin-top: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .fixed-columns-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        .fixed-columns-table th,
+        .fixed-columns-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            white-space: nowrap;
+        }
+
+        .fixed-column {
+            position: sticky;
+            background: white;
+            z-index: 10;
+        }
+
+        .fixed-column:nth-child(1) {
+            left: 0;
+            min-width: 60px;
+            max-width: 60px;
+            border-right: 2px solid #e0e0e0;
+        }
+
+        .fixed-column:nth-child(2) {
+            left: 60px;
+            min-width: 120px;
+            max-width: 120px;
+            border-right: 2px solid #e0e0e0;
+        }
+
+        .fixed-column:nth-child(3) {
+            left: 180px;
+            min-width: 120px;
+            max-width: 120px;
+            border-right: 2px solid #e0e0e0;
+        }
+
+        .fixed-column:nth-child(4) {
+            left: 300px;
+            min-width: 120px;
+            max-width: 120px;
+            border-right: 2px solid #e0e0e0;
+        }
+
+        .fixed-columns-table thead th {
+            position: sticky;
+            top: 0;
+            background: #0D3EB2;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            z-index: 20;
+            border-bottom: 2px solid #0a2d8a;
+        }
+
+        .fixed-columns-table thead th:hover {
+            background: #0a2d8a;
+        }
+
+        .fixed-columns-table thead .fixed-column {
+            z-index: 30;
+        }
+
+        .fixed-columns-table tbody tr:hover {
+            background: #f5f5f5;
+        }
+
+        .scrollable-column {
+            min-width: 100px;
+        }
+
+        .class-header {
+            background: white;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 10px 10px 0 0;
+            border-bottom: 2px solid #0D3EB2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .class-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #0D3EB2;
+        }
+
+        .class-stats {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+        }
+
+        .class-stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .class-stat-value {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .class-stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .trip-status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .trip-status:hover {
+            transform: scale(1.05);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .trip-yes {
+            background: #4caf50;
+            color: white;
+        }
+
+        .trip-yes:hover {
+            background: #3d8b40;
+        }
+
+        .trip-no {
+            background: #dc3545;
+            color: white;
+        }
+
+        .trip-no:hover {
+            background: #bd2130;
+        }
+
+        .trip-unknown {
+            background: #ff9800;
+            color: white;
+        }
+
+        .trip-unknown:hover {
+            background: #e68900;
+        }
+
+        .class-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #e3f2fd;
+            color: #0D3EB2;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+            border: 1px solid #bbdefb;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .profile-btn {
+            background: #6f42c1;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+        }
+
+        .profile-btn:hover {
+            background: #5934a3;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+
+        .export-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .export-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .no-students {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 18px;
+        }
+
+        .highlight {
+            background-color: #e8f4fd !important;
+        }
+
+        .legend {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .legend-yes { background: #4caf50; }
+        .legend-no { background: #dc3545; }
+        .legend-unknown { background: #ff9800; }
+
+        .summary-info {
+            font-size: 14px;
+            color: #666;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .table-hint {
+            background: #e3f2fd;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #0D3EB2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-hint::before {
+            content: "📌";
+            font-size: 16px;
+        }
+
+        .fixed-column:last-of-type {
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>👨‍🏫 Главная </h1>
+        <div class="nav-buttons">
+            <button class="nav-btn" onclick="location.href='/profile'">Мой профиль</button>
+            <button class="nav-btn" onclick="location.href='/logout'">Выход</button>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="stats-container">
+            <div class="stats-card">
+                <h3>📊 Общая статистика</h3>
+                <div class="stats-grid">
+                    <div class="stat-item stat-total">
+                        <div class="stat-label">Всего курсантов</div>
+                        <div class="stat-number" id="total-students">0</div>
+                    </div>
+                    <div class="stat-item stat-yes">
+                        <div class="stat-label">Едут на сборы</div>
+                        <div class="stat-number" id="going-count">0</div>
+                    </div>
+                    <div class="stat-item stat-no">
+                        <div class="stat-label">Не едут</div>
+                        <div class="stat-number" id="not-going-count">0</div>
+                    </div>
+                    <div class="stat-item stat-unknown">
+                        <div class="stat-label">Неизвестно</div>
+                        <div class="stat-number" id="unknown-count">0</div>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="summary-info">
+                    <span id="going-text">0 из 0 курсантов едут на сборы</span>
+                </div>
+            </div>
+
+            <div class="stats-card">
+                <h3>🏫 Статистика по классам</h3>
+                <div id="class-stats-container">
+                    <!-- Сюда будет динамически добавляться статистика по классам -->
+                    <div style="text-align: center; color: #666; padding: 20px;">
+                        Загрузка статистики...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color legend-yes"></div>
+                <span>✓ Да - едет на сборы</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color legend-no"></div>
+                <span>✗ Нет - не едет</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color legend-unknown"></div>
+                <span>? Неизвестно - кликните чтобы изменить</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="class-filter">
+                <span style="font-weight: bold; margin-right: 10px;">Класс:</span>
+                <button class="class-btn all active" onclick="filterByClass('all')">Все классы</button>
+                {% set classes = [] %}
+                {% for user in users if user.status == 'student' %}
+                    {% if user.class_name not in classes %}
+                        {% set _ = classes.append(user.class_name) %}
+                    {% endif %}
+                {% endfor %}
+                {% for class_name in classes|sort %}
+                <button class="class-btn" onclick="filterByClass('{{ class_name }}')">{{ class_name }}</button>
+                {% endfor %}
+            </div>
+            <div>
+                <input type="text" class="search-box" placeholder="Поиск по имени или фамилии..." onkeyup="searchStudents()" id="searchInput">
+            </div>
+        </div>
+
+        <h2>Список курсантов</h2>
+
+        {% set students = users|selectattr('status', 'equalto', 'student')|list %}
+        {% set classes_dict = {} %}
+
+        {% for student in students %}
+            {% if student.class_name not in classes_dict %}
+                {% set _ = classes_dict.update({student.class_name: []}) %}
+            {% endif %}
+            {% set _ = classes_dict[student.class_name].append(student) %}
+        {% endfor %}
+
+        {% if students %}
+
+            {% for class_name in classes_dict.keys()|sort %}
+            <div class="class-section" data-class="{{ class_name }}">
+                <div class="class-header">
+                    <div class="class-title">Класс: {{ class_name }}</div>
+                    <div class="class-stats">
+                        <div class="class-stat-item">
+                            <div class="class-stat-value" id="class-total-{{ class_name|replace(' ', '-') }}">{{ classes_dict[class_name]|length }}</div>
+                            <div class="class-stat-label">Всего</div>
+                        </div>
+                        <div class="class-stat-item">
+                            <div class="class-stat-value" id="class-yes-{{ class_name|replace(' ', '-') }}">0</div>
+                            <div class="class-stat-label">Едут</div>
+                        </div>
+                        <div class="class-stat-item">
+                            <div class="class-stat-value" id="class-no-{{ class_name|replace(' ', '-') }}">0</div>
+                            <div class="class-stat-label">Не едут</div>
+                        </div>
+                        <div class="class-stat-item">
+                            <div class="class-stat-value" id="class-unknown-{{ class_name|replace(' ', '-') }}">0</div>
+                            <div class="class-stat-label">Неизвестно</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="fixed-columns-table">
+                        <thead>
+                            <tr>
+                                <th class="fixed-column" onclick="sortTable(0, '{{ class_name }}')">ID</th>
+                                <th class="fixed-column" onclick="sortTable(1, '{{ class_name }}')">Имя</th>
+                                <th class="fixed-column" onclick="sortTable(2, '{{ class_name }}')">Фамилия</th>
+                                <th class="fixed-column" onclick="sortTable(3, '{{ class_name }}')">Логин</th>
+                                <th class="scrollable-column" onclick="sortTable(4, '{{ class_name }}')">Класс</th>
+                                <th class="scrollable-column" onclick="sortTable(5, '{{ class_name }}')">Едет на сборы?</th>
+                                <th class="scrollable-column">Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for student in classes_dict[class_name]|sort(attribute='surname') %}
+                            <tr data-user-id="{{ student.id }}" data-class="{{ student.class_name }}">
+                                <td class="fixed-column">{{ student.id }}</td>
+                                <td class="fixed-column">{{ student.name }}</td>
+                                <td class="fixed-column">{{ student.surname }}</td>
+                                <td class="fixed-column">{{ student.login }}</td>
+                                <td class="scrollable-column">
+                                    <span class="class-badge">{{ student.class_name }}</span>
+                                </td>
+                                <td class="scrollable-column">
+                                    <div class="trip-status trip-unknown"
+                                         id="status-{{ student.id }}"
+                                         onclick="cycleTripStatus({{ student.id }})">
+                                        ? Неизвестно
+                                    </div>
+                                </td>
+                                <td class="scrollable-column">
+                                    <div class="action-buttons">
+                                        <!-- Исправленная кнопка для перехода в профиль ученика -->
+                                        <a href="{{ url_for('view_student_profile', student_id=student.id) }}"
+                                           class="profile-btn"
+                                           title="Просмотр профиля курсанта">
+                                            👤 Профиль
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-students">
+                Нет зарегистрированных курсантов
+            </div>
+        {% endif %}
+
+        <div style="margin-top: 30px; text-align: center;">
+            <button class="export-btn" onclick="exportToExcel()">📊 Экспорт в Excel</button>
+        </div>
+    </div>
+
+    <script>
+    // Объект для хранения статусов поездок
+    let tripStatuses = {};
+    let allStudents = [];
+
+    // Порядок циклического переключения статусов
+    const statusCycle = ['unknown', 'yes', 'no'];
+    const statusTexts = {
+        'unknown': '? Неизвестно',
+        'yes': '✓ Да',
+        'no': '✗ Нет'
+    };
+    const statusClasses = {
+        'unknown': 'trip-unknown',
+        'yes': 'trip-yes',
+        'no': 'trip-no'
+    };
+
+    // Инициализация статусов с сервера
+    async function initTripStatuses() {
+        try {
+            // Загружаем статусы с сервера
+            const response = await fetch('/api/get_trip_statuses');
+            const data = await response.json();
+
+            if (data.success) {
+                // Заполняем объект tripStatuses данными с сервера
+                tripStatuses = data.statuses;
+
+                // Обновляем localStorage как резервную копию
+                localStorage.setItem('tripStatuses', JSON.stringify(tripStatuses));
+
+                // Собираем всех студентов из таблицы
+                allStudents = Array.from(document.querySelectorAll('.fixed-columns-table tbody tr')).map(row => {
+                    return {
+                        id: row.dataset.userId,
+                        class: row.dataset.class
+                    };
+                });
+
+                // Обновляем отображение статусов
+                updateAllStatuses();
+                updateStatistics();
+                updateClassStatistics();
+            } else {
+                console.error('Ошибка загрузки статусов:', data.message);
+
+                // Если сервер недоступен, пытаемся загрузить из localStorage
+                loadFromLocalStorage();
+            }
+        } catch (error) {
+            console.error('Ошибка при загрузке статусов:', error);
+
+            // Пробуем загрузить из localStorage при ошибке сети
+            loadFromLocalStorage();
+        }
+    }
+
+    // Загрузка статусов из localStorage
+    function loadFromLocalStorage() {
+        const savedStatuses = localStorage.getItem('tripStatuses');
+        if (savedStatuses) {
+            try {
+                tripStatuses = JSON.parse(savedStatuses);
+
+                // Собираем всех студентов из таблицы
+                allStudents = Array.from(document.querySelectorAll('.fixed-columns-table tbody tr')).map(row => {
+                    return {
+                        id: row.dataset.userId,
+                        class: row.dataset.class
+                    };
+                });
+
+                // Обновляем отображение статусов
+                updateAllStatuses();
+                updateStatistics();
+                updateClassStatistics();
+            } catch (e) {
+                console.error('Ошибка при чтении статусов из localStorage:', e);
+                tripStatuses = {};
+            }
+        }
+    }
+
+    // Циклическое переключение статуса с сохранением на сервере
+    async function cycleTripStatus(userId) {
+        const currentStatus = tripStatuses[userId] || 'unknown';
+        const currentIndex = statusCycle.indexOf(currentStatus);
+        const nextIndex = (currentIndex + 1) % statusCycle.length;
+        const nextStatus = statusCycle[nextIndex];
+
+        try {
+            // Показываем предварительное изменение
+            updateStatusDisplay(userId, nextStatus);
+
+            // Отправляем новый статус на сервер
+            const response = await fetch(`/api/save_trip_status/${userId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ status: nextStatus })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                // Обновляем локальный объект
+                tripStatuses[userId] = nextStatus;
+
+                // Сохраняем в localStorage как резервную копию
+                localStorage.setItem('tripStatuses', JSON.stringify(tripStatuses));
+
+                // Обновляем статистику
+                updateStatistics();
+                updateClassStatistics();
+            } else {
+                console.error('Ошибка сохранения статуса:', data.message);
+                // Возвращаем предыдущий статус
+                updateStatusDisplay(userId, currentStatus);
+            }
+        } catch (error) {
+            console.error('Ошибка при сохранении статуса:', error);
+
+            // Если сервер недоступен, сохраняем только в localStorage
+            tripStatuses[userId] = nextStatus;
+            localStorage.setItem('tripStatuses', JSON.stringify(tripStatuses));
+
+            // Обновляем отображение локально
+            updateStatistics();
+            updateClassStatistics();
+        }
+    }
+
+    // Обновление отображения статуса
+    function updateStatusDisplay(userId, status) {
+        const statusElement = document.getElementById(`status-${userId}`);
+        if (statusElement) {
+            statusElement.textContent = statusTexts[status];
+            statusElement.className = `trip-status ${statusClasses[status]}`;
+        }
+    }
+
+    // Обновление всех статусов
+    function updateAllStatuses() {
+        for (const userId in tripStatuses) {
+            updateStatusDisplay(userId, tripStatuses[userId]);
+        }
+    }
+
+    // Обновление общей статистики
+    function updateStatistics() {
+        let yesCount = 0;
+        let noCount = 0;
+        let unknownCount = 0;
+
+        // Считаем статусы только для реальных студентов
+        allStudents.forEach(student => {
+            const status = tripStatuses[student.id] || 'unknown';
+            switch(status) {
+                case 'yes':
+                    yesCount++;
+                    break;
+                case 'no':
+                    noCount++;
+                    break;
+                case 'unknown':
+                    unknownCount++;
+                    break;
+            }
+        });
+
+        const totalStudents = allStudents.length;
+
+        // Обновляем общую статистику
+        document.getElementById('total-students').textContent = totalStudents;
+        document.getElementById('going-count').textContent = yesCount;
+        document.getElementById('not-going-count').textContent = noCount;
+        document.getElementById('unknown-count').textContent = unknownCount;
+
+        // Обновляем прогресс-бар
+        if (totalStudents > 0) {
+            const yesPercent = Math.round((yesCount / totalStudents) * 100);
+            document.getElementById('progress-fill').style.width = yesPercent + '%';
+
+            // Обновляем текст под прогресс-баром
+            document.getElementById('going-text').textContent =
+                `${yesCount} из ${totalStudents} курсантов едут на сборы`;
+        } else {
+            document.getElementById('progress-fill').style.width = '0%';
+            document.getElementById('going-text').textContent = 'Нет курсантов';
+        }
+    }
+
+    // Обновление статистики по классам
+    function updateClassStatistics() {
+        const classStats = {};
+
+        // Инициализируем статистику для каждого класса
+        document.querySelectorAll('.class-section').forEach(section => {
+            const className = section.dataset.class;
+            const classId = className.replace(' ', '-');
+            classStats[className] = {
+                total: 0,
+                yes: 0,
+                no: 0,
+                unknown: 0
+            };
+
+            // Сбрасываем счетчики
+            document.getElementById(`class-total-${classId}`).textContent = '0';
+            document.getElementById(`class-yes-${classId}`).textContent = '0';
+            document.getElementById(`class-no-${classId}`).textContent = '0';
+            document.getElementById(`class-unknown-${classId}`).textContent = '0';
+        });
+
+        // Собираем статистику по классам
+        allStudents.forEach(student => {
+            const className = student.class;
+            const classId = className.replace(' ', '-');
+
+            if (classStats[className]) {
+                classStats[className].total++;
+
+                const status = tripStatuses[student.id] || 'unknown';
+                switch(status) {
+                    case 'yes':
+                        classStats[className].yes++;
+                        break;
+                    case 'no':
+                        classStats[className].no++;
+                        break;
+                    case 'unknown':
+                        classStats[className].unknown++;
+                        break;
+                }
+            }
+        });
+
+        // Обновляем отображение статистики по классам
+        for (const className in classStats) {
+            const classId = className.replace(' ', '-');
+            const stats = classStats[className];
+
+            document.getElementById(`class-total-${classId}`).textContent = stats.total;
+            document.getElementById(`class-yes-${classId}`).textContent = stats.yes;
+            document.getElementById(`class-no-${classId}`).textContent = stats.no;
+            document.getElementById(`class-unknown-${classId}`).textContent = stats.unknown;
+        }
+
+        // Обновляем блок статистики по классам
+        updateClassStatsContainer(classStats);
+    }
+
+    // Обновление контейнера статистики по классам
+    function updateClassStatsContainer(classStats) {
+        const container = document.getElementById('class-stats-container');
+        if (!container) return;
+
+        let html = '';
+
+        for (const className in classStats) {
+            const stats = classStats[className];
+
+            html += `
+                <div class="class-stat">
+                    <div class="class-name">${className}</div>
+                    <div class="class-numbers">
+                        <span class="class-count">${stats.yes}/${stats.total}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        container.innerHTML = html || '<div style="text-align: center; color: #666; padding: 20px;">Нет данных</div>';
+    }
+
+    // Фильтрация по классу
+    function filterByClass(className) {
+        // Обновляем активную кнопку
+        document.querySelectorAll('.class-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        event.target.classList.add('active');
+
+        // Показываем/скрываем секции классов
+        document.querySelectorAll('.class-section').forEach(section => {
+            if (className === 'all' || section.dataset.class === className) {
+                section.style.display = 'block';
+            } else {
+                section.style.display = 'none';
+            }
+        });
+    }
+
+    // Поиск студентов
+    function searchStudents() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+
+        document.querySelectorAll('.fixed-columns-table tbody tr').forEach(row => {
+            const name = row.querySelector('.fixed-column:nth-child(2)').textContent.toLowerCase();
+            const surname = row.querySelector('.fixed-column:nth-child(3)').textContent.toLowerCase();
+            const className = row.querySelector('.scrollable-column:nth-child(5)').textContent.toLowerCase();
+            const fullName = name + ' ' + surname;
+
+            if (fullName.includes(searchTerm) || name.includes(searchTerm) || surname.includes(searchTerm) || className.includes(searchTerm)) {
+                row.style.display = '';
+                row.classList.add('highlight');
+            } else {
+                row.style.display = 'none';
+                row.classList.remove('highlight');
+            }
+        });
+
+        // Убираем подсветку через 2 секунды
+        setTimeout(() => {
+            document.querySelectorAll('.fixed-columns-table tbody tr').forEach(row => {
+                row.classList.remove('highlight');
+            });
+        }, 2000);
+    }
+
+    // Сортировка таблицы
+    function sortTable(columnIndex, className) {
+        const table = document.querySelector(`.class-section[data-class="${className}"] .fixed-columns-table`);
+        const tbody = table.querySelector('tbody');
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+
+        // Определяем текущее направление сортировки
+        const isAscending = table.dataset.sortColumn === String(columnIndex) &&
+                           table.dataset.sortOrder === 'asc';
+
+        // Сортируем строки
+        rows.sort((a, b) => {
+            let aText, bText;
+            if (columnIndex < 4) {
+                aText = a.querySelector(`.fixed-column:nth-child(${columnIndex + 1})`).textContent;
+                bText = b.querySelector(`.fixed-column:nth-child(${columnIndex + 1})`).textContent;
+            } else {
+                if (columnIndex === 4) {
+                    aText = a.querySelector('.scrollable-column:nth-child(5) .class-badge').textContent;
+                    bText = b.querySelector('.scrollable-column:nth-child(5) .class-badge').textContent;
+                } else if (columnIndex === 5) {
+                    aText = a.querySelector('.scrollable-column:nth-child(6) .trip-status').textContent;
+                    bText = b.querySelector('.scrollable-column:nth-child(6) .trip-status').textContent;
+                } else {
+                    return 0;
+                }
+            }
+
+            let comparison = 0;
+            if (columnIndex === 0) {
+                comparison = parseInt(aText) - parseInt(bText);
+            } else {
+                comparison = aText.localeCompare(bText, 'ru');
+            }
+
+            return isAscending ? comparison : -comparison;
+        });
+
+        // Обновляем порядок строк
+        rows.forEach(row => tbody.appendChild(row));
+
+        // Сохраняем состояние сортировки
+        table.dataset.sortColumn = columnIndex;
+        table.dataset.sortOrder = isAscending ? 'desc' : 'asc';
+    }
+
+    // Экспорт в Excel
+    function exportToExcel() {
+        let csvContent = '\ufeff';
+
+        // Заголовки
+        csvContent += "Класс;ID;Имя;Фамилия;Логин;Едет на сборы?\n";
+
+        // Данные
+        document.querySelectorAll('.fixed-columns-table tbody tr').forEach(row => {
+            const cells = row.querySelectorAll('td');
+            const className = row.closest('.class-section').dataset.class;
+
+            const escapeCSV = (str) => {
+                if (str.includes(';') || str.includes('"') || str.includes('\n')) {
+                    return '"' + str.replace(/"/g, '""') + '"';
+                }
+                return str;
+            };
+
+            let rowData = [
+                escapeCSV(className),
+                escapeCSV(cells[0].textContent),
+                escapeCSV(cells[1].textContent),
+                escapeCSV(cells[2].textContent),
+                escapeCSV(cells[3].textContent)
+            ];
+
+            const userId = row.dataset.userId;
+            const status = tripStatuses[userId] || 'unknown';
+            let statusText = '';
+
+            switch(status) {
+                case 'yes':
+                    statusText = 'Да';
+                    break;
+                case 'no':
+                    statusText = 'Нет';
+                    break;
+                case 'unknown':
+                    statusText = 'Неизвестно';
+                    break;
+            }
+
+            rowData.push(escapeCSV(statusText));
+            csvContent += rowData.join(';') + "\n";
+        });
+
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+
+        const link = document.createElement("a");
+        const url = URL.createObjectURL(blob);
+        link.setAttribute("href", url);
+        link.setAttribute("download", `курсанты_военные_сборы_${getCurrentDate()}.csv`);
+        link.style.visibility = 'hidden';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        setTimeout(() => URL.revokeObjectURL(url), 100);
+    }
+
+    // Функция для получения текущей даты в формате для имени файла
+    function getCurrentDate() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    }
+
+    // Горячие клавиши для быстрого управления
+    document.addEventListener('keydown', function(e) {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+        if (e.key === ' ' || e.key === 'Spacebar') {
+            e.preventDefault();
+            const highlighted = document.querySelector('.fixed-columns-table tbody tr.highlight');
+            if (highlighted) {
+                const userId = highlighted.dataset.userId;
+                cycleTripStatus(userId);
+            }
+        }
+
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            const rows = Array.from(document.querySelectorAll('.fixed-columns-table tbody tr'));
+            const currentIndex = rows.findIndex(row => row.classList.contains('highlight'));
+            let nextIndex = currentIndex;
+
+            if (e.key === 'ArrowDown') {
+                nextIndex = currentIndex < rows.length - 1 ? currentIndex + 1 : 0;
+            } else if (e.key === 'ArrowUp') {
+                nextIndex = currentIndex > 0 ? currentIndex - 1 : rows.length - 1;
+            }
+
+            rows.forEach(row => row.classList.remove('highlight'));
+
+            if (rows[nextIndex]) {
+                rows[nextIndex].classList.add('highlight');
+                rows[nextIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+    });
+
+    // Инициализация при загрузке страницы
+    document.addEventListener('DOMContentLoaded', function() {
+        // Сначала загружаем из localStorage для мгновенного отображения
+        loadFromLocalStorage();
+
+        // Затем пытаемся синхронизировать с сервером
+        setTimeout(initTripStatuses, 500);
+
+        // Периодически синхронизируем с сервером (каждые 30 секунд)
+        setInterval(initTripStatuses, 30000);
+
+        // Сохраняем статусы в localStorage при закрытии страницы
+        window.addEventListener('beforeunload', function() {
+            localStorage.setItem('tripStatuses', JSON.stringify(tripStatuses));
+        });
+    });
+</script>
+</body>
+</html>

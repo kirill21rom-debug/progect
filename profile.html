@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border: 6px solid transparent;
+            background:
+            linear-gradient(#fff, #fff) padding-box,
+            linear-gradient(45deg, #0D3EB2, #051B4C) border-box;
+            border-radius: 10px;
+            padding: 2em;
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: #E3E3E3;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background-color: #d0d0d0;
+            transform: translateY(-2px);
+        }
+
+        h1, h2, h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            margin-top: 10px;
+            color: #051B4C;
+        }
+
+        .info-box {
+            border: 2px solid #0D3EB2;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .buttons {
+            margin-top: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            min-width: 140px;
+        }
+
+        .edit-btn {
+            background-color: #0D3EB2;
+            color: white;
+        }
+
+        .logout-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .save-btn {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .cancel-btn {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .upload-btn {
+            background-color: #9c27b0;
+            color: white;
+        }
+
+        .documents-btn {
+            background-color: #ff9800;
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .upload-btn:hover {
+            background-color: #7b1fa2;
+        }
+
+        .documents-btn:hover {
+            background-color: #f57c00;
+        }
+
+        input, select {
+            padding: 8px;
+            width: 100%;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .teacher-badge {
+            background: #ff9800;
+            color: white;
+        }
+
+        .student-badge {
+            background: #4caf50;
+            color: white;
+        }
+
+        /* Стили для загрузки файлов */
+        .upload-section {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f5f9ff;
+            border-radius: 10px;
+            border: 2px dashed #0D3EB2;
+        }
+
+        .file-input-container {
+            margin: 15px 0;
+        }
+
+        .file-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: white;
+        }
+
+        .upload-progress {
+            width: 100%;
+            height: 20px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow: hidden;
+            display: none;
+        }
+
+        .upload-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #0D3EB2, #051B4C);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .uploaded-files {
+            margin-top: 20px;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin: 10px 0;
+            background-color: white;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .file-icon {
+            font-size: 24px;
+            margin-right: 15px;
+            min-width: 30px;
+        }
+
+        .file-info {
+            flex-grow: 1;
+        }
+
+        .file-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+            word-break: break-all;
+        }
+
+        .file-size {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .file-date {
+            color: #888;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .file-btn {
+            padding: 5px 10px;
+            font-size: 12px;
+            border-radius: 4px;
+            min-width: 60px;
+        }
+
+        .view-btn {
+            background-color: #0D3EB2;
+            color: white;
+        }
+
+        .delete-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .file-preview {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .no-files {
+            text-align: center;
+            color: #666;
+            padding: 20px;
+            font-style: italic;
+        }
+
+        .file-category {
+            font-size: 14px;
+            color: #0D3EB2;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        /* Стили для модального окна */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-modal:hover {
+            color: #000;
+        }
+
+        .modal-image {
+            max-width: 100%;
+            max-height: 70vh;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .modal-doc {
+            width: 100%;
+            height: 70vh;
+            border: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                max-width: 95%;
+                padding: 1em;
+            }
+
+            .btn-row {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            button {
+                width: 100%;
+                max-width: 250px;
+            }
+
+            .file-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .file-actions {
+                margin-top: 10px;
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="back-btn" onclick="window.location.href='/student/main'">← Назад</button>
+
+        <h1>Личный кабинет</h1>
+
+        <div id="view-mode">
+            <div class="info-box">
+                <strong>Имя:</strong> <span id="first-name">{{ user.name }}</span>
+            </div>
+
+            <div class="info-box">
+                <strong>Фамилия:</strong> <span id="last-name">{{ user.surname }}</span>
+            </div>
+
+            <div class="info-box">
+                <strong>Логин:</strong> <span id="login">{{ user.login }}</span>
+            </div>
+
+            <div class="info-box">
+                <strong>Статус:</strong>
+                <span id="status">
+                    {{ "Преподаватель" if user.status == 'teacher' else "Курсант" }}
+                </span>
+                <span class="status-badge {{ user.status }}-badge">
+                    {{ user.status }}
+                </span>
+            </div>
+
+            <div class="info-box">
+                <strong>Класс:</strong> <span id="class">{{ user.class_name }}</span>
+            </div>
+
+            {% if user.status == 'teacher' %}
+            <!-- Кнопка для учителя - просмотр документов учеников -->
+            <div class="buttons">
+                <div class="btn-row">
+                    <button class="documents-btn" onclick="viewStudentDocuments()">
+                        📁 Документы учеников
+                    </button>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="buttons">
+                <!-- Кнопки для ученика -->
+                {% if user.status == 'student' %}
+                <div class="btn-row">
+                    <button class="upload-btn" onclick="showUploadSection()">
+                        📎 Прикрепить документы
+                    </button>
+                </div>
+                {% endif %}
+
+                <div class="btn-row">
+                    <button class="edit-btn" onclick="enableEdit()">✏️ Редактировать профиль</button>
+                    <button class="logout-btn" onclick="window.location.href='/logout'">🚪 Выход</button>
+                </div>
+            </div>
+
+            {% if user.status == 'student' %}
+            <!-- Секция загрузки файлов (скрыта по умолчанию) -->
+            <div id="upload-section" class="upload-section" style="display: none;">
+                <h3>Прикрепление документов</h3>
+                <p>Вы можете прикрепить фотографии справок, документы или другие файлы. Преподаватель сможет их просмотреть.</p>
+
+                <div class="file-input-container">
+                    <input type="file" id="fileInput" class="file-input" multiple
+                           accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.txt,.zip">
+                    <small>Поддерживаемые форматы: JPG, PNG, PDF, DOC, TXT, ZIP (макс. 10MB)</small>
+                </div>
+
+                <select id="fileCategory" style="margin: 10px 0;">
+                    <option value="medical">Медицинская справка</option>
+                    <option value="passport">Копия паспорта</option>
+                    <option value="insurance">Медицинский полис</option>
+                    <option value="other">Другие документы</option>
+                </select>
+
+                <textarea id="fileDescription" placeholder="Описание файла (необязательно)"
+                          style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px; min-height: 60px;"></textarea>
+
+                <div class="btn-row">
+                    <button class="save-btn" onclick="uploadFile()">📤 Загрузить файл</button>
+                    <button class="cancel-btn" onclick="hideUploadSection()">✖ Отмена</button>
+                </div>
+
+                <div class="upload-progress" id="uploadProgress">
+                    <div class="upload-progress-bar" id="uploadProgressBar"></div>
+                </div>
+                <!-- Список загруженных файлов УДАЛЕН отсюда -->
+            </div>
+
+            <!-- Список документов (всегда виден для ученика) -->
+            <div class="uploaded-files">
+                <h3>Мои документы</h3>
+                <div id="userFilesList">
+                    <!-- Файлы пользователя будут загружаться динамически -->
+                    <div class="no-files">Нет загруженных файлов</div>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if user.status == 'teacher' %}
+            <!-- Список документов всех учеников (только для учителя) -->
+            <div class="uploaded-files">
+                <h3>Документы учеников</h3>
+                <div id="allStudentFiles">
+                    <!-- Документы учеников будут загружаться динамически -->
+                    <div class="no-files">Загрузка документов...</div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div id="edit-mode" style="display: none;">
+            <h2>Редактирование профиля</h2>
+
+            <form id="edit-form">
+                <div class="info-box">
+                    <strong>Имя:</strong><br>
+                    <input type="text" id="edit-first-name" value="{{ user.name }}" required>
+                </div>
+
+                <div class="info-box">
+                    <strong>Фамилия:</strong><br>
+                    <input type="text" id="edit-last-name" value="{{ user.surname }}" required>
+                </div>
+
+                <div class="info-box">
+                    <strong>Класс:</strong><br>
+                    <input type="text" id="edit-class" value="{{ user.class_name }}" required>
+                </div>
+
+                <div class="buttons">
+                    <div class="btn-row">
+                        <button type="button" class="save-btn" onclick="saveChanges()">💾 Сохранить</button>
+                        <button type="button" class="cancel-btn" onclick="cancelEdit()">✖ Отмена</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно для просмотра файлов -->
+    <div id="fileModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div id="modalContent">
+                <!-- Контент будет загружаться динамически -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Глобальные переменные
+        let currentFiles = [];
+        let allStudentFiles = [];
+
+        // Функции для работы с профилем
+        function enableEdit() {
+            document.getElementById('view-mode').style.display = 'none';
+            document.getElementById('edit-mode').style.display = 'block';
+        }
+
+        function cancelEdit() {
+            document.getElementById('view-mode').style.display = 'block';
+            document.getElementById('edit-mode').style.display = 'none';
+        }
+
+        function showUploadSection() {
+            document.getElementById('upload-section').style.display = 'block';
+        }
+
+        function hideUploadSection() {
+            document.getElementById('upload-section').style.display = 'none';
+        }
+
+        // Загрузка файла
+        async function uploadFile() {
+            const fileInput = document.getElementById('fileInput');
+            const category = document.getElementById('fileCategory').value;
+            const description = document.getElementById('fileDescription').value;
+
+            if (!fileInput.files.length) {
+                alert('Пожалуйста, выберите файл для загрузки');
+                return;
+            }
+
+            const file = fileInput.files[0];
+
+            // Проверка размера файла (10MB максимум)
+            if (file.size > 10 * 1024 * 1024) {
+                alert('Файл слишком большой. Максимальный размер: 10MB');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('category', category);
+            formData.append('description', description);
+
+            // Показываем индикатор прогресса
+            const progressBar = document.getElementById('uploadProgressBar');
+            const progressContainer = document.getElementById('uploadProgress');
+            progressContainer.style.display = 'block';
+            progressBar.style.width = '0%';
+
+            try {
+                const response = await fetch('/upload_file', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    // Анимация прогресса
+                    let progress = 0;
+                    const interval = setInterval(() => {
+                        progress += 10;
+                        progressBar.style.width = progress + '%';
+
+                        if (progress >= 100) {
+                            clearInterval(interval);
+                            setTimeout(() => {
+                                progressContainer.style.display = 'none';
+                                progressBar.style.width = '0%';
+                                fileInput.value = '';
+                                document.getElementById('fileDescription').value = '';
+                                alert('Файл успешно загружен!');
+                                loadUserFiles(); // Обновляем список файлов
+                                hideUploadSection(); // Скрываем секцию загрузки
+                            }, 500);
+                        }
+                    }, 50);
+                } else {
+                    progressContainer.style.display = 'none';
+                    alert('Ошибка: ' + result.message);
+                }
+            } catch (error) {
+                progressContainer.style.display = 'none';
+                alert('Ошибка соединения с сервером');
+            }
+        }
+
+        // Загрузка файлов пользователя
+        async function loadUserFiles() {
+            try {
+                const response = await fetch('/get_user_files');
+                const data = await response.json();
+
+                const filesList = document.getElementById('userFilesList');
+
+                if (data.files && data.files.length > 0) {
+                    filesList.innerHTML = '';
+                    currentFiles = data.files;
+
+                    data.files.forEach((file, index) => {
+                        const fileItem = createFileElement(file, index);
+                        filesList.appendChild(fileItem);
+                    });
+                } else {
+                    filesList.innerHTML = '<div class="no-files">Нет загруженных файлов</div>';
+                }
+            } catch (error) {
+                console.error('Ошибка загрузки файлов:', error);
+            }
+        }
+
+        // Загрузка файлов всех учеников (для учителя)
+        async function loadAllStudentFiles() {
+            try {
+                const response = await fetch('/get_all_student_files');
+                const data = await response.json();
+
+                const filesList = document.getElementById('allStudentFiles');
+
+                if (data.files && data.files.length > 0) {
+                    filesList.innerHTML = '';
+                    allStudentFiles = data.files;
+
+                    // Группируем файлы по ученикам
+                    const filesByStudent = {};
+
+                    data.files.forEach(file => {
+                        if (!filesByStudent[file.student_id]) {
+                            filesByStudent[file.student_id] = {
+                                student_name: file.student_name,
+                                student_class: file.student_class,
+                                files: []
+                            };
+                        }
+                        filesByStudent[file.student_id].files.push(file);
+                    });
+
+                    // Создаем элементы для каждого ученика
+                    Object.values(filesByStudent).forEach(studentData => {
+                        const studentDiv = document.createElement('div');
+                        studentDiv.className = 'info-box';
+                        studentDiv.innerHTML = `
+                            <h4>${studentData.student_name} (${studentData.student_class})</h4>
+                        `;
+
+                        studentData.files.forEach((file, index) => {
+                            const fileItem = createFileElement(file, index, true);
+                            studentDiv.appendChild(fileItem);
+                        });
+
+                        filesList.appendChild(studentDiv);
+                    });
+                } else {
+                    filesList.innerHTML = '<div class="no-files">Ученики еще не загрузили документы</div>';
+                }
+            } catch (error) {
+                console.error('Ошибка загрузки файлов учеников:', error);
+            }
+        }
+
+        // Создание элемента файла
+        function createFileElement(file, index, isTeacherView = false) {
+            const fileItem = document.createElement('div');
+            fileItem.className = 'file-item';
+
+            // Определяем иконку по типу файла
+            let icon = '📄';
+            let previewType = 'none';
+
+            if (file.file_name.match(/\.(jpg|jpeg|png|gif|bmp)$/i)) {
+                icon = '🖼️';
+                previewType = 'image';
+            } else if (file.file_name.match(/\.(pdf)$/i)) {
+                icon = '📕';
+                previewType = 'pdf';
+            } else if (file.file_name.match(/\.(doc|docx)$/i)) {
+                icon = '📝';
+                previewType = 'document';
+            } else if (file.file_name.match(/\.(zip|rar)$/i)) {
+                icon = '🗜️';
+                previewType = 'archive';
+            }
+
+            // Форматируем дату
+            const uploadDate = new Date(file.upload_date);
+            const formattedDate = uploadDate.toLocaleDateString('ru-RU');
+
+            // Определяем категорию
+            const categories = {
+                'medical': 'Медицинская справка',
+                'passport': 'Копия паспорта',
+                'insurance': 'Медицинский полис',
+                'other': 'Другие документы'
+            };
+
+            fileItem.innerHTML = `
+                <div class="file-icon">${icon}</div>
+                <div class="file-info">
+                    <div class="file-name">${file.file_name}</div>
+                    <div class="file-category">${categories[file.category] || 'Документ'}</div>
+                    <div>
+                        <span class="file-size">${formatFileSize(file.file_size)}</span>
+                        <span class="file-date">${formattedDate}</span>
+                        ${file.description ? `<div style="margin-top: 5px; color: #666; font-size: 14px;">${file.description}</div>` : ''}
+                    </div>
+                </div>
+                <div class="file-actions">
+                    <button class="file-btn view-btn" onclick="viewFile(${index}, ${isTeacherView})">👁️ Просмотр</button>
+                    ${!isTeacherView ? `<button class="file-btn delete-btn" onclick="deleteFile(${file.id})">🗑️ Удалить</button>` : ''}
+                </div>
+            `;
+
+            return fileItem;
+        }
+
+        // Форматирование размера файла
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Просмотр файла
+        function viewFile(index, isTeacherView = false) {
+            const files = isTeacherView ? allStudentFiles : currentFiles;
+            const file = files[index];
+
+            if (!file) return;
+
+            const modal = document.getElementById('fileModal');
+            const modalContent = document.getElementById('modalContent');
+
+            // Определяем тип файла и создаем соответствующий контент
+            if (file.file_name.match(/\.(jpg|jpeg|png|gif|bmp)$/i)) {
+                modalContent.innerHTML = `
+                    <h3>${file.file_name}</h3>
+                    <p><strong>Ученик:</strong> ${file.student_name || 'Текущий пользователь'}</p>
+                    <p><strong>Загружено:</strong> ${new Date(file.upload_date).toLocaleString('ru-RU')}</p>
+                    <img src="/uploads/${file.file_name}" class="modal-image" alt="${file.file_name}">
+                `;
+            } else if (file.file_name.match(/\.(pdf)$/i)) {
+                modalContent.innerHTML = `
+                    <h3>${file.file_name}</h3>
+                    <p><strong>Ученик:</strong> ${file.student_name || 'Текущий пользователь'}</p>
+                    <p><strong>Загружено:</strong> ${new Date(file.upload_date).toLocaleString('ru-RU')}</p>
+                    <iframe src="/uploads/${file.file_name}" class="modal-doc"></iframe>
+                `;
+            } else {
+                modalContent.innerHTML = `
+                    <h3>${file.file_name}</h3>
+                    <p><strong>Ученик:</strong> ${file.student_name || 'Текущий пользователь'}</p>
+                    <p><strong>Загружено:</strong> ${new Date(file.upload_date).toLocaleString('ru-RU')}</p>
+                    <p><strong>Тип файла:</strong> ${file.file_name.split('.').pop().toUpperCase()}</p>
+                    <p>Этот тип файла не поддерживает предпросмотр в браузере.</p>
+                    <p><a href="/uploads/${file.file_name}" target="_blank">Скачать файл</a></p>
+                `;
+            }
+
+            modal.style.display = 'block';
+        }
+
+        // Удаление файла
+        async function deleteFile(fileId) {
+            if (!confirm('Вы уверены, что хотите удалить этот файл?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/delete_file/${fileId}`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert('Файл удален');
+                    loadUserFiles(); // Обновляем список файлов
+                } else {
+                    alert('Ошибка: ' + result.message);
+                }
+            } catch (error) {
+                alert('Ошибка соединения с сервером');
+            }
+        }
+
+        // Закрытие модального окна
+        function closeModal() {
+            document.getElementById('fileModal').style.display = 'none';
+        }
+
+        // Просмотр документов учеников (для учителя)
+        function viewStudentDocuments() {
+            loadAllStudentFiles();
+        }
+
+        // Сохранение изменений профиля
+        async function saveChanges() {
+            const formData = new FormData();
+            formData.append('name', document.getElementById('edit-first-name').value);
+            formData.append('surname', document.getElementById('edit-last-name').value);
+            formData.append('class_name', document.getElementById('edit-class').value);
+
+            try {
+                const response = await fetch('/update_profile', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert('Профиль успешно обновлен!');
+                    // Обновляем данные на странице
+                    document.getElementById('first-name').textContent =
+                        document.getElementById('edit-first-name').value;
+                    document.getElementById('last-name').textContent =
+                        document.getElementById('edit-last-name').value;
+                    document.getElementById('class').textContent =
+                        document.getElementById('edit-class').value;
+
+                    cancelEdit();
+                    // Перезагружаем страницу для обновления данных
+                    setTimeout(() => location.reload(), 500);
+                } else {
+                    alert('Ошибка: ' + result.message);
+                }
+            } catch (error) {
+                alert('Ошибка соединения с сервером');
+            }
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Загружаем файлы пользователя
+            {% if user.status == 'student' %}
+            loadUserFiles();
+            {% endif %}
+
+            // Загружаем файлы всех учеников (для учителя)
+            {% if user.status == 'teacher' %}
+            loadAllStudentFiles();
+            {% endif %}
+
+            // Закрытие модального окна при клике вне его
+            window.onclick = function(event) {
+                const modal = document.getElementById('fileModal');
+                if (event.target == modal) {
+                    closeModal();
+                }
+            };
+        });
+    </script>
+</body>
+</html>

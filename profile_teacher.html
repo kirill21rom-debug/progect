@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border: 6px solid transparent;
+            background:
+            linear-gradient(#fff, #fff) padding-box,
+            linear-gradient(45deg, #0D3EB2, #051B4C) border-box;
+            border-radius: 10px;
+            padding: 2em;
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: #E3E3E3;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background-color: #d0d0d0;
+            transform: translateY(-2px);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            margin-top: 10px;
+            color: #051B4C;
+        }
+
+        .info-box {
+            border: 2px solid #0D3EB2;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .buttons {
+            margin-top: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .edit-btn {
+            background-color: #0D3EB2;
+            color: white;
+        }
+
+        .chat-btn {
+            background-color: #17a2b8;
+            color: white;
+        }
+
+        .logout-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .save-btn {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .cancel-btn {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        input, select {
+            padding: 8px;
+            width: 100%;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .teacher-badge {
+            background: #ff9800;
+            color: white;
+        }
+
+        .student-badge {
+            background: #4caf50;
+            color: white;
+        }
+
+        .chat-badge {
+            position: relative;
+        }
+
+        .chat-notification {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #dc3545;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if user.status == 'teacher' %}
+        <button class="back-btn" onclick="window.location.href='/teacher/dashboard'">← Назад</button>
+        {% else %}
+        <button class="back-btn" onclick="window.location.href='/student/main'">← Назад</button>
+        {% endif %}
+
+        <h1>Личный кабинет</h1>
+
+        <div id="view-mode">
+            <div class="info-box">
+                <strong>Имя:</strong> <span id="first-name">{{ user.name }}</span>
+            </div>
+
+            <div class="info-box">
+                <strong>Фамилия:</strong> <span id="last-name">{{ user.surname }}</span>
+            </div>
+
+            <div class="info-box">
+                <strong>Логин:</strong> <span id="login">{{ user.login }}</span>
+            </div>
+
+            <div class="info-box">
+                <strong>Статус:</strong>
+                <span id="status">
+                    {{ "Преподаватель" if user.status == 'teacher' else "Курсант" }}
+                </span>
+                <span class="status-badge {{ user.status }}-badge">
+                    {{ user.status }}
+                </span>
+            </div>
+
+            <div class="info-box">
+                <strong>Класс</strong> <span id="class">{{ user.class_name }}</span>
+            </div>
+
+            <div class="buttons">
+                <div class="btn-row">
+                    <button class="edit-btn" onclick="enableEdit()">✏️ Редактировать</button>
+                    <button class="logout-btn" onclick="window.location.href='/logout'">🚪 Выход</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="edit-mode" style="display: none;">
+            <h2>Редактирование профиля</h2>
+
+            <form id="edit-form">
+                <div class="info-box">
+                    <strong>Имя:</strong><br>
+                    <input type="text" id="edit-first-name" value="{{ user.name }}" required>
+                </div>
+
+                <div class="info-box">
+                    <strong>Фамилия:</strong><br>
+                    <input type="text" id="edit-last-name" value="{{ user.surname }}" required>
+                </div>
+
+                <div class="info-box">
+                    <strong>Класс/Отделение:</strong><br>
+                    <input type="text" id="edit-class" value="{{ user.class_name }}" required>
+                </div>
+
+                <div class="buttons">
+                    <div class="btn-row">
+                        <button type="button" class="save-btn" onclick="saveChanges()">💾 Сохранить</button>
+                        <button type="button" class="cancel-btn" onclick="cancelEdit()">✖ Отмена</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function enableEdit() {
+            document.getElementById('view-mode').style.display = 'none';
+            document.getElementById('edit-mode').style.display = 'block';
+        }
+
+        function cancelEdit() {
+            document.getElementById('view-mode').style.display = 'block';
+            document.getElementById('edit-mode').style.display = 'none';
+        }
+
+        async function saveChanges() {
+            const formData = new FormData();
+            formData.append('name', document.getElementById('edit-first-name').value);
+            formData.append('surname', document.getElementById('edit-last-name').value);
+            formData.append('class_name', document.getElementById('edit-class').value);
+
+            try {
+                const response = await fetch('/update_profile', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert('Профиль успешно обновлен!');
+                    // Обновляем данные на странице
+                    document.getElementById('first-name').textContent =
+                        document.getElementById('edit-first-name').value;
+                    document.getElementById('last-name').textContent =
+                        document.getElementById('edit-last-name').value;
+                    document.getElementById('class').textContent =
+                        document.getElementById('edit-class').value;
+
+                    cancelEdit();
+                    // Перезагружаем страницу для обновления данных
+                    setTimeout(() => location.reload(), 500);
+                } else {
+                    alert('Ошибка: ' + result.message);
+                }
+            } catch (error) {
+                alert('Ошибка соединения с сервером');
+            }
+        }
+
+        // Функция для проверки непрочитанных сообщений
+        async function checkUnreadMessages() {
+            try {
+                const response = await fetch('/get_unread_count');
+                const data = await response.json();
+
+                const unreadCount = data.count || 0;
+                const notificationElement = document.getElementById('unreadCount');
+
+                if (unreadCount > 0) {
+                    notificationElement.textContent = unreadCount;
+                    notificationElement.style.display = 'flex';
+
+                    // Изменяем цвет кнопки чата если есть непрочитанные
+                    const chatBtn = document.querySelector('.chat-btn');
+                    if (chatBtn) {
+                        chatBtn.style.backgroundColor = '#28a745'; // Зеленый цвет при новых сообщениях
+                    }
+                } else {
+                    notificationElement.style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Ошибка при проверке сообщений:', error);
+            }
+        }
+
+        // Проверяем непрочитанные сообщения при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            checkUnreadMessages();
+
+            // Проверяем каждые 30 секунд
+            setInterval(checkUnreadMessages, 30000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои файлы</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <style>
+        .files-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .upload-form {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .file-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            background: white;
+        }
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .category-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+        .medical { background: #e74c3c; color: white; }
+        .passport { background: #3498db; color: white; }
+        .insurance { background: #2ecc71; color: white; }
+        .other { background: #95a5a6; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Мои файлы</h1>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span>{{ user.name }} {{ user.surname }} ({{ user.class_name }})</span>
+                <a href="{{ url_for('student_main') }}" class="btn">Назад</a>
+            </div>
+        </div>
+
+        <div class="files-container">
+            <div class="upload-form">
+                <h3>Загрузить новый файл</h3>
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <input type="file" name="file" id="fileInput" required>
+                    <select name="category" id="categorySelect" style="width: 100%; padding: 10px; margin: 10px 0;">
+                        <option value="medical">Медицинская справка</option>
+                        <option value="passport">Паспорт/Документы</option>
+                        <option value="insurance">Страховка</option>
+                        <option value="other">Другое</option>
+                    </select>
+                    <textarea id="descriptionInput" rows="3" placeholder="Описание файла..." style="width: 100%; padding: 10px; margin: 10px 0;"></textarea>
+                    <button type="button" onclick="uploadFile()" class="btn" style="width: 100%;">Загрузить файл</button>
+                </form>
+            </div>
+
+            <div id="filesList">
+                <!-- Файлы загружаются через JavaScript -->
+                <p>Загрузка ваших файлов...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function loadFiles() {
+            try {
+                const response = await fetch('/api/student/files');
+                const data = await response.json();
+
+                const filesList = document.getElementById('filesList');
+
+                if (data.files && data.files.length > 0) {
+                    let html = '<h3>Загруженные файлы</h3>';
+
+                    data.files.forEach(file => {
+                        const categoryClass = file.category || 'other';
+                        const categoryName = getCategoryName(file.category);
+
+                        html += `
+                            <div class="file-card">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                    <div>
+                                        <strong>${file.file_name}</strong>
+                                        <span class="category-badge ${categoryClass}">${categoryName}</span>
+                                    </div>
+                                    <div>
+                                        <small>${(file.file_size / 1024).toFixed(2)} КБ</small>
+                                    </div>
+                                </div>
+
+                                ${file.description ? `<p><strong>Описание:</strong> ${file.description}</p>` : ''}
+
+                                <p><small>Загружено: ${file.upload_date}</small></p>
+
+                                <div style="margin-top: 10px;">
+                                    <a href="/uploads/${file.file_name}" target="_blank" class="btn btn-success" style="margin-right: 10px;">
+                                        📄 Скачать
+                                    </a>
+                                    <button onclick="deleteFile(${file.id})" class="btn btn-danger">
+                                        🗑️ Удалить
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    filesList.innerHTML = html;
+                } else {
+                    filesList.innerHTML = '<p>У вас нет загруженных файлов</p>';
+                }
+            } catch (error) {
+                console.error('Ошибка загрузки файлов:', error);
+                filesList.innerHTML = '<p>Ошибка загрузки файлов</p>';
+            }
+        }
+
+        function getCategoryName(category) {
+            const categories = {
+                'medical': 'Медицинская справка',
+                'passport': 'Паспорт/Документы',
+                'insurance': 'Страховка',
+                'other': 'Другое'
+            };
+            return categories[category] || 'Другое';
+        }
+
+        async function uploadFile() {
+            const fileInput = document.getElementById('fileInput');
+            const categorySelect = document.getElementById('categorySelect');
+            const descriptionInput = document.getElementById('descriptionInput');
+
+            if (!fileInput.files || fileInput.files.length === 0) {
+                alert('Выберите файл для загрузки');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+            formData.append('category', categorySelect.value);
+            formData.append('description', descriptionInput.value);
+
+            try {
+                const response = await fetch('/upload_file', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert('Файл успешно загружен!');
+                    fileInput.value = '';
+                    descriptionInput.value = '';
+                    loadFiles();
+                } else {
+                    alert('Ошибка: ' + result.message);
+                }
+            } catch (error) {
+                alert('Ошибка соединения');
+            }
+        }
+
+        async function deleteFile(fileId) {
+            if (!confirm('Вы уверены, что хотите удалить этот файл?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/delete_file/${fileId}`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert('Файл удален!');
+                    loadFiles();
+                } else {
+                    alert('Ошибка: ' + result.message);
+                }
+            } catch (error) {
+                alert('Ошибка соединения');
+            }
+        }
+
+        // Загружаем файлы при загрузке страницы
+        document.addEventListener('DOMContentLoaded', loadFiles);
+    </script>
+</body>
+</html>

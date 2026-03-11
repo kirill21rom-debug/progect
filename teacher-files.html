@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Файлы учеников</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <style>
+        .files-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .file-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+        .student-info {
+            background: #e9ecef;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .file-details {
+            margin-top: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+        }
+        .category-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+        .medical { background: #e74c3c; color: white; }
+        .passport { background: #3498db; color: white; }
+        .insurance { background: #2ecc71; color: white; }
+        .other { background: #95a5a6; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Файлы учеников</h1>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span>{{ user.name }} {{ user.surname }} ({{ user.class_name }})</span>
+                <a href="{{ url_for('teacher_dashboard') }}" class="btn">Назад</a>
+            </div>
+        </div>
+
+        <div class="files-container">
+            <div id="filesList">
+                <!-- Файлы загружаются через JavaScript -->
+                <p>Загрузка файлов...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function loadFiles() {
+            try {
+                const response = await fetch('/api/teacher/all-files');
+                const data = await response.json();
+
+                const filesList = document.getElementById('filesList');
+
+                if (data.files && data.files.length > 0) {
+                    let html = '';
+
+                    data.files.forEach(file => {
+                        const categoryClass = file.category || 'other';
+                        const categoryName = file.category ? file.category : 'Другое';
+
+                        html += `
+                            <div class="file-card">
+                                <div class="student-info">
+                                    <strong>${file.student_name}</strong><br>
+                                    Класс: ${file.student_class} | ID: ${file.student_id}
+                                </div>
+
+                                <div class="file-details">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                        <div>
+                                            <strong>${file.file_name}</strong>
+                                            <span class="category-badge ${categoryClass}">${categoryName}</span>
+                                        </div>
+                                        <div>
+                                            <small>${(file.file_size / 1024).toFixed(2)} КБ</small>
+                                        </div>
+                                    </div>
+
+                                    ${file.description ? `<p><strong>Описание:</strong> ${file.description}</p>` : ''}
+
+                                    <p><small>Загружено: ${file.upload_date}</small></p>
+
+                                    <div style="margin-top: 10px;">
+                                        <a href="/uploads/${file.file_name}" target="_blank" class="btn btn-success" style="margin-right: 10px;">
+                                            📄 Скачать
+                                        </a>
+                                        <a href="javascript:void(0);" onclick="viewFileInfo(${file.id})" class="btn btn-secondary">
+                                            ℹ️ Информация
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    filesList.innerHTML = html;
+                } else {
+                    filesList.innerHTML = '<p>Нет загруженных файлов</p>';
+                }
+            } catch (error) {
+                console.error('Ошибка загрузки файлов:', error);
+                filesList.innerHTML = '<p>Ошибка загрузки файлов</p>';
+            }
+        }
+
+        function viewFileInfo(fileId) {
+            alert(`Просмотр информации о файле ID: ${fileId}
+(Функция будет реализована в будущем)`);
+        }
+
+        // Загружаем файлы при загрузке страницы
+        document.addEventListener('DOMContentLoaded', loadFiles);
+    </script>
+</body>
+</html>

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация - Подготовка к военным сборам</title>
+    <style>
+        body {
+            background-image: url('photo_2025-12-17_23-25-36.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .page {
+            width: 500px;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 50px auto;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .t2 {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #051B4C;
+        }
+
+        .container {
+            margin: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        input, select {
+            padding: 12px;
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            margin-top: 5px;
+        }
+
+        .role-selector {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .role-option {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            font-size: 16px;
+            background: white;
+        }
+
+        .role-option:hover {
+            border-color: #0D3EB2;
+        }
+
+        .role-option.selected {
+            border-color: #0D3EB2;
+            background-color: #e3f2fd;
+            color: #0D3EB2;
+        }
+
+        .teacher-option.selected {
+            border-color: #ff9800;
+            background-color: #fff3e0;
+            color: #ff9800;
+        }
+
+        .student-option.selected {
+            border-color: #4caf50;
+            background-color: #e8f5e9;
+            color: #4caf50;
+        }
+
+        button {
+            background: linear-gradient(45deg, #0D3EB2, #051B4C);
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: linear-gradient(45deg, #051B4C, #0D3EB2);
+            transform: translateY(-2px);
+        }
+
+        .flash-messages {
+            margin: 15px 0;
+        }
+
+        .error {
+            color: #dc3545;
+            background: rgba(220, 53, 69, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 4px solid #dc3545;
+            margin: 10px 0;
+        }
+
+        .success {
+            color: #28a745;
+            background: rgba(40, 167, 69, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 4px solid #28a745;
+            margin: 10px 0;
+        }
+
+        .warning {
+            color: #ff9800;
+            background: rgba(255, 152, 0, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+            margin: 10px 0;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #0D3EB2;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .password-error {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .clear-flashes {
+            text-align: right;
+            margin-bottom: 10px;
+        }
+
+        .clear-flashes button {
+            background: none;
+            color: #666;
+            border: none;
+            padding: 5px 10px;
+            font-size: 14px;
+            cursor: pointer;
+            width: auto;
+        }
+
+        .clear-flashes button:hover {
+            color: #0D3EB2;
+            background: none;
+            transform: none;
+        }
+
+        /* Стили для плавного скрытия/показа поля класса */
+        .class-container {
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .hidden {
+            opacity: 0;
+            height: 0;
+            margin: 0;
+            padding: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+        }
+
+        .visible {
+            opacity: 1;
+            height: auto;
+            margin: 15px 0;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .field-note {
+            font-size: 13px;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+            transition: all 0.3s ease;
+        }
+
+        .required-marker {
+            color: #dc3545;
+        }
+
+        .optional-text {
+            color: #666;
+            font-size: 13px;
+            font-weight: normal;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <h2 class="t2">Регистрация</h2>
+
+        <!-- Сообщения об ошибках/успехе -->
+        <div class="flash-messages">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="clear-flashes">
+                        <button onclick="clearAllMessages()">Очистить все сообщения</button>
+                    </div>
+
+                    {% set current_url = request.url %}
+                    {% for category, message in messages %}
+                        {# Показываем только сообщения, которые относятся к текущей странице #}
+                        {% if category != 'success' or not message.startswith('Регистрация успешна') %}
+                            <div class="{{ category }}" id="flash-{{ loop.index }}">
+                                {{ message }}
+                                <button onclick="closeMessage('flash-{{ loop.index }}')"
+                                        style="float: right; background: none; border: none; cursor: pointer; color: inherit;">
+                                    ✕
+                                </button>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+
+        <form method="POST" action="/register" id="registerForm">
+            <div class="container">
+                <input placeholder="Имя" type="text" name="name" required value="{{ request.form.name if request.form }}">
+            </div>
+
+            <div class="container">
+                <input placeholder="Фамилия" type="text" name="surname" required value="{{ request.form.surname if request.form }}">
+            </div>
+
+            <div class="container">
+                <input placeholder="Логин" type="text" name="login" required value="{{ request.form.login if request.form }}">
+            </div>
+
+            <div class="container">
+                <input placeholder="Пароль" type="password" name="password" id="password" required>
+            </div>
+
+            <div class="container">
+                <input placeholder="Повторите пароль" type="password" name="password2" id="password2" required>
+                <div class="password-error" id="passwordError">Пароли не совпадают!</div>
+            </div>
+
+            <!-- Выбор роли -->
+            <div class="role-selector">
+                <div class="role-option student-option {% if not request.form or request.form.get('status', 'student') == 'student' %}selected{% else %}{% endif %}"
+                     data-role="student">
+                    👨‍🎓 Курсант
+                </div>
+                <div class="role-option teacher-option {% if request.form and request.form.get('status') == 'teacher' %}selected{% else %}{% endif %}"
+                     data-role="teacher">
+                    👨‍🏫 Преподаватель
+                </div>
+            </div>
+
+            <input type="hidden" name="status" id="selectedStatus" value="{{ request.form.status if request.form else 'student' }}">
+
+            <!-- Поле класса с динамическим скрытием -->
+            <div class="container class-container {% if request.form and request.form.get('status') == 'teacher' %}hidden{% else %}visible{% endif %}" id="classContainer">
+                <input placeholder="Класс/Отделение (например: 10А, Взвод-1)"
+                       type="text"
+                       name="class"
+                       id="classInput"
+                       value="{{ request.form.class if request.form }}"
+                       {% if not request.form or request.form.get('status', 'student') == 'student' %}required{% endif %}>
+                <div class="field-note" id="classNote">
+                    {% if request.form and request.form.get('status') == 'teacher' %}
+                        <span class="optional-text">Необязательно для преподавателей</span>
+                    {% else %}
+                        <span class="required-marker">*</span> Обязательно для курсантов
+                    {% endif %}
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn">Зарегистрироваться</button>
+        </form>
+
+        <div class="login-link">
+            Уже есть аккаунт? <a href="/login">Войти</a>
+        </div>
+        <div class="login-link">
+            <a href="/">← На главную</a>
+        </div>
+    </div>
+
+    <script>
+        // Выбор роли
+        const roleOptions = document.querySelectorAll('.role-option');
+        const statusInput = document.getElementById('selectedStatus');
+        const classContainer = document.getElementById('classContainer');
+        const classInput = document.getElementById('classInput');
+        const classNote = document.getElementById('classNote');
+
+        // Устанавливаем начальное значение статуса
+        {% if request.form %}
+            statusInput.value = "{{ request.form.status if request.form.status else 'student' }}";
+        {% endif %}
+
+        // Функция для обновления поля класса в зависимости от статуса
+        function updateClassField() {
+            if (statusInput.value === 'teacher') {
+                // Для преподавателей
+                classContainer.classList.remove('visible');
+                classContainer.classList.add('hidden');
+
+                // Через небольшой таймаут обновляем текст и снимаем required
+                setTimeout(() => {
+                    classInput.placeholder = "Класс/Отделение (необязательно)";
+                    classInput.required = false;
+                    classNote.innerHTML = '<span class="optional-text">Необязательно для преподавателей</span>';
+                }, 150);
+            } else {
+                // Для курсантов
+                classContainer.classList.remove('hidden');
+                classContainer.classList.add('visible');
+
+                classInput.placeholder = "Класс/Отделение (например: 10А, Взвод-1)";
+                classInput.required = true;
+                classNote.innerHTML = '<span class="required-marker">*</span> Обязательно для курсантов';
+            }
+        }
+
+        roleOptions.forEach(option => {
+            // Проверяем, нужно ли выделить эту опцию
+            if (option.dataset.role === statusInput.value) {
+                option.classList.add('selected');
+            }
+
+            option.addEventListener('click', function() {
+                // Убираем выделение со всех опций
+                roleOptions.forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+
+                // Добавляем выделение выбранной опции
+                this.classList.add('selected');
+
+                // Сохраняем выбранную роль
+                statusInput.value = this.dataset.role;
+
+                // Обновляем поле класса
+                updateClassField();
+            });
+        });
+
+        // Проверка паролей
+        const passwordInput = document.getElementById('password');
+        const password2Input = document.getElementById('password2');
+        const passwordError = document.getElementById('passwordError');
+        const submitBtn = document.getElementById('submitBtn');
+        const form = document.getElementById('registerForm');
+
+        function checkPasswords() {
+            if (passwordInput.value && password2Input.value &&
+                passwordInput.value !== password2Input.value) {
+                passwordError.style.display = 'block';
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = '0.6';
+                submitBtn.style.cursor = 'not-allowed';
+                return false;
+            } else {
+                passwordError.style.display = 'none';
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = '1';
+                submitBtn.style.cursor = 'pointer';
+                return true;
+            }
+        }
+
+        passwordInput.addEventListener('input', checkPasswords);
+        password2Input.addEventListener('input', checkPasswords);
+
+        // Проверка формы перед отправкой
+        form.addEventListener('submit', function(e) {
+            if (!checkPasswords()) {
+                e.preventDefault();
+                alert('Пожалуйста, убедитесь что пароли совпадают!');
+                return false;
+            }
+
+            if (passwordInput.value.length < 6) {
+                e.preventDefault();
+                alert('Пароль должен содержать минимум 6 символов!');
+                return false;
+            }
+
+            // Для курсантов проверяем наличие класса
+            if (statusInput.value === 'student' && !classInput.value.trim()) {
+                e.preventDefault();
+                alert('Для курсантов необходимо указать класс!');
+                classContainer.classList.add('visible');
+                classInput.focus();
+                return false;
+            }
+
+            return true;
+        });
+
+        // Закрытие сообщений
+        function closeMessage(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.style.display = 'none';
+            }
+        }
+
+        function clearAllMessages() {
+            const messages = document.querySelectorAll('.flash-messages .error, .flash-messages .success, .flash-messages .warning');
+            messages.forEach(msg => {
+                msg.style.display = 'none';
+            });
+        }
+
+        // Автоматически скрываем сообщения через 5 секунд (кроме ошибок)
+        setTimeout(() => {
+            const successMessages = document.querySelectorAll('.flash-messages .success');
+            successMessages.forEach(msg => {
+                msg.style.opacity = '0';
+                setTimeout(() => {
+                    msg.style.display = 'none';
+                }, 500);
+            });
+        }, 5000);
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Обновляем поле класса в соответствии с текущим статусом
+            updateClassField();
+
+            // Фокус на первом пустом поле при загрузке
+            const inputs = form.querySelectorAll('input[required]');
+            for (let input of inputs) {
+                if (!input.value.trim()) {
+                    input.focus();
+                    break;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

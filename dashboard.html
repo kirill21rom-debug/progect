@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель управления - Военные сборы</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            background-color: #f0f0f0;
+            margin: 0;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #0D3EB2, #051B4C);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .welcome {
+            font-size: 24px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #333;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-left: 5px solid #0D3EB2;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .info-card h3 {
+            margin-top: 0;
+            color: #051B4C;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #0D3EB2, #051B4C);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .role-teacher {
+            background: #ff9800;
+            color: white;
+        }
+
+        .role-student {
+            background: #4caf50;
+            color: white;
+        }
+
+        .nav {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .nav a {
+            color: #0D3EB2;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>⚔️ Подготовка к военным сборам</h1>
+    </div>
+
+    <div class="container">
+        <div class="welcome">
+            Добро пожаловать, <strong>{{ username }}</strong>!
+            <span class="role-badge role-{{ status }}">
+                {% if status == 'teacher' %}Учитель{% else %}Курсант{% endif %}
+            </span>
+        </div>
+
+        <div class="info-card">
+            <h3>📋 Ваша информация:</h3>
+            <p><strong>Статус:</strong> {% if status == 'teacher' %}Преподаватель{% else %}Курсант{% endif %}</p>
+            <p><strong>Класс/Отделение:</strong> {{ class_name }}</p>
+            <p><strong>Последний вход:</strong> Сегодня</p>
+        </div>
+
+        {% if status == 'teacher' %}
+        <div class="info-card">
+            <h3>👨‍🏫 Функции преподавателя:</h3>
+            <p>Доступны специальные функции для управления курсантами и материалами.</p>
+        </div>
+        {% else %}
+        <div class="info-card">
+            <h3>🎯 Ваши задачи:</h3>
+            <p>• Пройти базовую подготовку</p>
+            <p>• Изучить устав</p>
+            <p>• Сдать нормативы</p>
+        </div>
+        {% endif %}
+
+        <div class="buttons">
+            <a href="/profile" class="btn btn-primary">👤 Личный кабинет</a>
+            
+            {% if status == 'teacher' %}
+            <a href="/teacher_dashboard" class="btn btn-primary">📊 Панель учителя</a>
+            {% endif %}
+            
+            <a href="/logout" class="btn btn-danger">🚪 Выйти</a>
+        </div>
+
+        <div class="nav">
+            <a href="/">Главная</a> | 
+            <a href="/profile">Профиль</a> | 
+            <a href="/logout">Выход</a>
+        </div>
+    </div>
+</body>
+</html>

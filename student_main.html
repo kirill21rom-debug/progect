@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Военные сборы - Главная</title>
+    <script src="123.js"></script>
+    <style>
+        body {
+            background-color: #E3E3E3;
+            margin: 0;
+            padding-top: 100px;
+            font-family: Bookman Old Style;
+        }
+
+        .stripe {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to right, #0D3EB2, #051B4C);
+            border-bottom: 1px solid #dee2e6;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            gap: 1350px;
+        }
+
+        .k2 {
+            color: white;
+            font-size: 30px;
+            background-color: rgba(255, 255, 255, 0);
+            border: none;
+            outline: none;
+            cursor: pointer;
+            width: 300px;
+            height: 60px;
+            margin-top: 18px;
+        }
+
+        .k1 {
+            margin-top: 18px;
+            background-color: rgba(255, 255, 255, 0);
+            border: none;
+            outline: none;
+            cursor: pointer;
+            width: 400px;
+            height: 60px;
+            font-size: 30px;
+            align-items: center;
+            color: white;
+        }
+
+        .text-container1 {
+            width: 1600px;
+            height: auto;
+            margin: auto;
+            border: 10px solid transparent;
+            background: linear-gradient(#fff, #fff) padding-box,
+                        linear-gradient(45deg, #0D3EB2, #051B4C) border-box;
+            border-radius: 10px;
+            padding: 1em;
+            margin-top: 50px;
+        }
+
+        .text1 {
+            font-size: 35px;
+        }
+
+        .main-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: flex-start;
+            margin-top: 40px;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .sidebar-left {
+            background-color: #dddcdb;
+            width: 500px;
+            height: auto;
+            border-radius: 30px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            position: sticky;
+            top: 120px;
+            z-index: 10;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            align-self: flex-start;
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+        }
+
+        .sidebar-right {
+            width: 500px;
+            height: auto;
+            background-color: #dddcdb;
+            border-radius: 30px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            position: sticky;
+            top: 120px;
+            z-index: 10;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            align-self: flex-start;
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+        }
+
+        .main-content {
+            background-color: #dddcdb;
+            width: 600px;
+            height: auto;
+            border-radius: 30px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            flex-shrink: 0;
+        }
+
+        .text12 {
+            font-size: 25px;
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .pic {
+            width: 500px;
+            height: auto;
+            margin-left: 50px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .task-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .task-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #0D3EB2;
+            transition: all 0.3s ease;
+        }
+
+        .task-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        a {
+            text-decoration: none;
+            color: black;
+            display: block;
+        }
+
+        .schedule-text {
+            font-size: 20px;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 1800px) {
+            .main-container {
+                gap: 20px;
+            }
+
+            .sidebar-left, .sidebar-right {
+                width: 450px;
+            }
+
+            .main-content {
+                width: 550px;
+            }
+        }
+
+        @media (max-width: 1600px) {
+            .text-container1 {
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 1400px) {
+            .sidebar-left, .sidebar-right {
+                width: 400px;
+            }
+
+            .main-content {
+                width: 500px;
+            }
+
+            .pic {
+                width: 450px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .main-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .sidebar-left, .sidebar-right, .main-content {
+                width: 90%;
+                max-width: 800px;
+                margin-bottom: 30px;
+                position: static !important;
+                max-height: none;
+            }
+
+            .pic {
+                width: 90%;
+                margin-left: 5%;
+            }
+        }
+
+        h2 {
+            color: #051B4C;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #0D3EB2;
+        }
+
+        h3 {
+            color: #0D3EB2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .content-section {
+            margin-bottom: 40px;
+        }
+
+        .nav-item {
+            padding: 12px 20px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #0D3EB2;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover {
+            background: #e9ecef;
+            transform: translateX(10px);
+        }
+
+        /* Стили для плавной прокрутки */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Стили для чекбоксов */
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .task-item label {
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .task-item input[type="checkbox"]:checked + label {
+            text-decoration: line-through;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+<div class="stripe">
+    <div>
+        <button class="k2" onclick="location.href='/student/main'">Главная</button>
+     </div>
+     <div class="user-info">
+        <button class="k1" onclick="location.href='/student/profile'">
+            Личный кабинет 👤
+        </button>
+    </div>
+</div>
+
+    <div class="text-container1">
+        <p class="text1">Военные сборы это часть образовательной программы. Они проходят с целью закрепления знаний полученных в школе по предмету ОБЖ и помогают школьникам подготовиться к службе в армии. На сборах ученики изучают права, обязанности и ответственность военнослужащих, строевую, огневую, тактическую, физическую и военно-медицинскую подготовки, а также радиационную, химическую и биологическую защиты.</p>
+    </div>
+
+    <div class="main-container">
+        <div class="sidebar-left">
+            <a href="#r1"><div class="nav-item"><p class="text12">Организация</p></div></a>
+            <a href="#r2"><div class="nav-item"><p class="text12">Занятия</p></div></a>
+            <a href="#r3"><div class="nav-item"><p class="text12">Распорядок дня</p></div></a>
+            <a href="#r4"><div class="nav-item"><p class="text12">Правила</p></div></a>
+            <a href="#r5"><div class="nav-item"><p class="text12">Досуг</p></div></a>
+        </div>
+
+        <div class="main-content">
+            <div class="content-section">
+                <h2 id="r1">Организация</h2>
+                <h3>Необходимые справки</h3>
+                <p class="schedule-text">Копия свидетельства о рождении/паспорта</p>
+                <p class="schedule-text">Оригинал медицинской справки по форме 079/У для школьников и 086/У для обучающихся колледжей</p>
+                <p class="schedule-text">Копия медицинского полиса</p>
+                <p class="schedule-text">Справка об отсутствии контактов с инфекционными больными, выданная не ранее чем за 3 дня до заезда</p>
+            </div>
+
+            <div class="content-section">
+                <img class="pic" src="стрельба из автомата.jpeg" alt="стрельба">
+                <h2 id="r2">Занятия</h2>
+                <h3>Тактическая подготовка (4 часа)</h3>
+                <p class="schedule-text">Тактическая подготовка на военных сборах в 10 классе — это изучение современного общевойскового боя, основных приёмов, сигналов управления и оповещения, правил и приёмов стрельбы, способов ориентирования на местности. Основная цель тактической подготовки — выработка у каждого солдата и подразделения в целом практических навыков, умений и качеств, необходимых для успешного ведения современного боя</p>
+
+                <h3>Огневая подготовка (9 часов)</h3>
+                <p class="schedule-text">Огневая подготовка на военных сборах в 10-м классе включает в себя изучение характеристик оружия, расстояния и типов мишеней, а также порядка выполнения стрельб. Школьники могут стрелять из оружия и метать гранаты, при этом используется как учебное, так и боевое оружие.</p>
+
+                <h3>Радиационная, химическая и биологическая защита</h3>
+                <p class="schedule-text">«Радиационная, химическая и биологическая защита» — одна из тем, которую изучают на военных сборах в 10 классе, в процессе объяснения которой ученики узнают о назначении, устройстве, боевых свойствах и принципе действия различных видов оружия массового поражения. Школьники получают знания о технических средствах радиационной, химической и биологической разведки и контроля, средствах индивидуальной и коллективной защиты и порядке их использования.</p>
+
+                <h3>Общевоинские уставы (8 часов)</h3>
+                <p class="schedule-text">Общевоинские уставы — это нормативно-правовые акты, которые регламентируют жизнь и быт военнослужащих, их взаимоотношения и повседневную деятельность.</p>
+                <p class="schedule-text">• Устав внутренней службы (строевой). Устав определяет строевые приемы и движение без оружия и с оружием; строи подразделений и воинских частей в пешем порядке и на машинах; порядок выполнения воинского приветствия, проведения строевого смотра; положение Боевого знамени воинской части в строю, порядок совместного выноса и относа Государственного флага Российской Федерации и Боевого знамени воинской части; обязанности военнослужащих перед построением и в строю и требования к их строевому обучению, а также способы передвижения военнослужащих на поле боя и действия при внезапном нападении противника. Введен в действие приказом министра обороны Российской Федерации от 11 марта 2006 года № 111.</p>
+                <p class="schedule-text">• Устав гарнизонной, комендантской и караульной служб. Этот Устав определяет предназначение, порядок организации и несения гарнизонной, комендантской и караульной служб, права и обязанности должностных лиц гарнизона и военнослужащих, несущих эти службы, а также регламентирует проведение гарнизонных мероприятий с участием войск. Утвержден Указом Президента Российской Федерации от 10 ноября 2007 г. N 1495.</p>
+                <p class="schedule-text">• Дисциплинарный устав. Настоящий Устав определяет сущность воинской дисциплины, обязанности военнослужащих по ее соблюдению, виды поощрений и дисциплинарных взысканий, права командиров (начальников) по их применению, а также порядок подачи и рассмотрения обращений (предложений, заявлений и жалоб. Утвержден Указом Президента Российской Федерации от 10 ноября 2007 г. N 1495.</p>
+                <p class="schedule-text">• Корабельный устав военно-морского флота. Корабельный устав определяет корабельную организацию, боевую подготовку кораблей ВМФ, обязанности основных должностных лиц корабля и корабельных соединений, а также повседневную службу корабля, военно-морские ритуалы и правила несения службы корабельных нарядов. Команды, подаваемые на корабле, определяются приложением к Уставу «Командные слова» изданным отдельной книгой. Устав введён в действие приказом Главнокомандующего ВМФ от 1 сентября 2001 года № 350.</p>
+
+                <h3>Строевая подготовка (4 часа)</h3>
+                <p class="schedule-text">Строевая подготовка — В ходе занятий ученики изучают элементы строевой подготовки, в том числе основные понятия и определения: «строй», «шеренга», «колонна» и другие.</p>
+                <p class="schedule-text">Занятия состоят из трёх частей:</p>
+                <p class="schedule-text">1. Вводная часть. Включает осмотр внешнего вида, вывод подразделений к месту занятий, объявление темы, цели занятия, учебных вопросов и повторение ранее изученных приёмов.</p>
+                <p class="schedule-text">2. Основная часть. Предполагает изучение и отработку новых приёмов по разделениям и в целом. Тренировка приёмов проводится по командам руководителя, попарно и в составе подразделения.</p>
+                <p class="schedule-text">3. Заключительная часть. В этой части рекомендуют провести разбор, объявить оценки обучаемым, организовать состязания, выделить лучших и дать задание на самоподготовку</p>
+
+                <h3>Физическая подготовка (5 часов)</h3>
+                <p class="schedule-text">Физическая подготовка на военных сборах для учащихся 10 класса заключается в отработке нормативов по физической подготовке в рамках программы учебных сборов по основам военной службы. Сборы проводятся, как правило, на базах воинских частей, но в местах, где нет соединений, — на базе региональных центров по допризывной подготовке молодёжи к военной службе, военно-патриотических молодёжных и детских общественных объединений или при образовательных учреждениях.</p>
+
+                <h3>Военно-медицинская подготовка (2 часа)</h3>
+                <p class="schedule-text">Военно-медицинская подготовка на военных сборах для учащихся 10 класса заключается в изучении основ военной медицины, оказания первой помощи и тактической медицины. Занятия могут включать теоретические и практические занятия.</p>
+            </div>
+
+            <div class="content-section">
+                <img class="pic" src="фото.jfif" alt="стрельба">
+                <h2 id="r3">Распорядок дня</h2>
+                <h3>Понедельник</h3>
+                <p class="schedule-text">9:00-13:00 Прибытие участников сборов, распределение по учебным взводам, размещение, медицинский осмотр получение вещевого имущества</p>
+                <p class="schedule-text">13:00-14:00 Обед</p>
+                <p class="schedule-text">14:00-16:45 Церемония открытия сборов/учебные занятия</p>
+                <p class="schedule-text">16:45-17:15 Полдник</p>
+                <p class="schedule-text">17:15-19:00 Мероприятия гражданско-патриотической или спортивной направленности</p>
+                <p class="schedule-text">19:00-19:40 Ужин</p>
+                <p class="schedule-text">19:40-21:10 Культурно-досуговые мероприятия, подведение итогов дня в подразделениях</p>
+                <p class="schedule-text">21:10-21:40 Вечерняя прогулка, вечерняя поверка</p>
+                <p class="schedule-text">21:40-22:00 Вечерние гигиенические процедуры, личное время</p>
+                <p class="schedule-text">22:00 Отбой</p>
+
+                <h3>Авангард вторник-четверг</h3>
+                <p class="schedule-text">Подъем 7:00</p>
+                <p class="schedule-text">Утренний туалет 7:00-7:15</p>
+                <p class="schedule-text">Зарядка 7:15-7:30</p>
+                <p class="schedule-text">Заправка постелей, уборка в жилых помещениях 7:30-7:50</p>
+                <p class="schedule-text">Утренний осмотр, выход на завтрак 7:50-8:00</p>
+                <p class="schedule-text">Завтрак (1 группа: 1-8 взводы) 8:00-8:30</p>
+                <p class="schedule-text">Работа вожатых со взводами (2 группа: 9-15 взводы) 8:00-8:30</p>
+                <p class="schedule-text">Работа вожатых со взводами (1 группа: 1-8 взводы) 8:30-9:00</p>
+                <p class="schedule-text">Построение на плацу. Подъем Государственного флага Российской Федерации 9:10-9:20</p>
+                <p class="schedule-text">1 занятие 9:30-10:15</p>
+                <p class="schedule-text">2 занятие 10:25-11:10</p>
+                <p class="schedule-text">3 занятие 11:20-12:05</p>
+                <p class="schedule-text">4 занятие 12:15-13:00</p>
+                <p class="schedule-text">Обед (1 группа: 1-8 взводы) 13:00-13:30</p>
+                <p class="schedule-text">Работа вожатых со взводами (2 группа: 9-15 взводы) 13:00-13:30</p>
+                <p class="schedule-text">Обед (2 группа: 9-15 взводы) 13:00-14:00</p>
+                <p class="schedule-text">Работа вожатых со взводами (1 группа: 1-8 взводы) 13:30-14:00</p>
+                <p class="schedule-text">5 занятие 14:30-15:15</p>
+                <p class="schedule-text">6 занятие 15:25-16:10</p>
+                <p class="schedule-text">Полдник 16:10-16:20</p>
+                <p class="schedule-text">7 занятие 16:20-17:05</p>
+                <p class="schedule-text">Профориентационное/досуговое мероприятие/ подготовка к творческому конкурсу 17:15-18:15</p>
+                <p class="schedule-text">Ужин (1 группа: 1-8 взводы) 18:00-18:30</p>
+                <p class="schedule-text">Работа вожатых со взводами (2 группа: 9-15 взводы) 18:00-18:30</p>
+                <p class="schedule-text">Ужин (2 группа: 9-15 взводы) 18:30-19:00</p>
+                <p class="schedule-text">Работа вожатых со взводами (1 группа: 1-8 взводы) 18:30-19:00</p>
+                <p class="schedule-text">Внутривзводная воспитательная работа 19:00-19:30</p>
+                <p class="schedule-text">Досуговое мероприятие (творческий конкурс «ХочуВРек», проект «Встреча с Героем» и другие) 19:30-20:30</p>
+                <p class="schedule-text">Подготовка к отбою/ личное время/ сонник 21:00-22:00</p>
+                <p class="schedule-text">Отбой 22:00</p>
+
+                <h3>Патриот вторник-четверг</h3>
+                <p class="schedule-text">Подъем 7:00</p>
+                <p class="schedule-text">7:10 - 8:10 Утренняя физическая зарядка, утренняя гигиена</p>
+                <p class="schedule-text">8:10 - 8:20 Построение</p>
+                <p class="schedule-text">8:20 - 8:50 завртак</p>
+                <p class="schedule-text">9:00 - 12:30 Учебные занятия</p>
+                <p class="schedule-text">12:30 - 13:40 Подготовка к обеду, обед</p>
+                <p class="schedule-text">13:40 - 14:10 Отдых</p>
+                <p class="schedule-text">14:10 - 16:55 Учебные занятия</p>
+                <p class="schedule-text">17:00 - 18:00 Личное время</p>
+                <p class="schedule-text">18:00 - 19:00 Спортивные мероприятия/воспитательная работа</p>
+                <p class="schedule-text">19:10 - 19:40 ужин</p>
+                <p class="schedule-text">19:40 - 20:40 Воспитательная работа</p>
+                <p class="schedule-text">20:40 - 21:50 Личное время</p>
+                <p class="schedule-text">21:50 - 22:10 Вечерняя прогулка</p>
+                <p class="schedule-text">22:10 - 22:20 Вечерняя поверка</p>
+                <p class="schedule-text">22:20 Подготовка ко сну. Отбой</p>
+
+                <h3>Пятница</h3>
+                <p class="schedule-text">7:00 - 7:10 Подъём по тревоге</p>
+                <p class="schedule-text">7:10 - 7:40 Гигиенические процедуры</p>
+                <p class="schedule-text">7:40 - 8:00 Завтрак</p>
+                <p class="schedule-text">8:00 - 14:00 Военно тактичекая игра</p>
+                <p class="schedule-text">14:00 - 14:45 Обед</p>
+                <p class="schedule-text">14:45-16:00 Торжественное закрытие учебных сборов</p>
+                <p class="schedule-text">17:15 Отъезд из пкункта проведения сборов</p>
+
+                <h3>В других лагерях распорядок дня примерно похожий</h3>
+            </div>
+
+            <div class="content-section">
+                <img class="pic" src="сборка автомата.jpg" alt="стрельба">
+                <h2 id="r4">Правила</h2>
+                <p class="schedule-text">Соблюдать установленный порядок на территории войсковой части.</p>
+                <p class="schedule-text">Передвигаться по тротуарам и дорожкам, не ходить по газонам, не загрязнять бордюры, тротуары, плац.</p>
+                <p class="schedule-text">Не сорить, выбрасывать мусор только в отведённые для этого места. Не повреждать зелёные насаждения.</p>
+                <p class="schedule-text">Не создавать помех военнослужащим войсковой части в передвижениях, построениях.</p>
+                <p class="schedule-text">Соблюдать правила этикета и вежливого обращения с окружающими. Не употреблять в разговоре с окружающими ненормативную лексику.</p>
+                <p class="schedule-text">Постоянно находиться в составе своего взвода, никуда не отлучаться без разрешения командира взвода.</p>
+                <p class="schedule-text">При возникновении плохого самочувствия, заболевания, получения травмы немедленно докладывать руководителю.</p>
+                <p class="schedule-text">Посещение торговых точек разрешается только в свободное от занятий время в случае крайней необходимости, под руководством командира взвода, малыми группами (2–3 человека).</p>
+                <p class="schedule-text">Запрещено употреблять спиртные напитки и наркотические вещества, а также курить в неотведённых для этого местах.</p>
+                <p class="schedule-text">Запрещается покидать места занятий без разрешения начальника сборов и выходить за территорию части.</p>
+            </div>
+
+            <div class="content-section">
+                <h2 id="r5">Досуг</h2>
+                <p class="schedule-text">Во время военных сборов предусмотрены различные досуговые мероприятия, включая спортивные соревнования, творческие конкурсы, просмотр фильмов и другие развлечения. В зависимости от распорядка дня курсантам будет предоставлено свободное время после обеда и обязательно вечером.</p>
+            </div>
+        </div>
+
+        <div class="sidebar-right">
+            <h1>📝 Список задач</h1>
+            <ul class="task-list">
+                <li class="task-item">
+                    <input type="checkbox" id="task1">
+                    <label for="task1">Изучить информацию</label>
+                </li>
+                <li class="task-item">
+                    <input type="checkbox" id="task2">
+                    <label for="task2">Подготовить вещи</label>
+                </li>
+                <li class="task-item">
+                    <input type="checkbox" id="task3">
+                    <label for="task3">Собрать нужные справки</label>
+                </li>
+                <li class="task-item">
+                    <input type="checkbox" id="task4">
+                    <label for="task4">Узнать в какой лагерь едешь</label>
+                </li>
+                <li class="task-item">
+                    <input type="checkbox" id="task5">
+                    <label for="task5">Запастись хорошим настроением</label>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+<script>
+// Сохранение состояния чекбоксов в localStorage
+document.addEventListener('DOMContentLoaded', function() {
+    // Восстанавливаем состояние чекбоксов
+    for(let i = 1; i <= 5; i++) {
+        const checkbox = document.getElementById(`task${i}`);
+        const savedState = localStorage.getItem(`task${i}`);
+        if(savedState === 'checked') {
+            checkbox.checked = true;
+        }
+
+        // Добавляем обработчик для сохранения состояния
+        checkbox.addEventListener('change', function() {
+            if(this.checked) {
+                localStorage.setItem(`task${i}`, 'checked');
+            } else {
+                localStorage.removeItem(`task${i}`);
+            }
+        });
+    }
+
+    // Плавная прокрутка к якорям
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if(targetId === '#') return;
+
+            const targetElement = document.querySelector(targetId);
+            if(targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 130,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+});
+</script>
+
+</body>
+</html>
